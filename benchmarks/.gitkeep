@@ -1,0 +1,2 @@
+# 后续性能对比放这里：bench_*.cpp、对比脚本与结果表。
+# 原始数据（csv/json）已在 .gitignore 里排除。

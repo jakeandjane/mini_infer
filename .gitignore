@@ -1,0 +1,40 @@
+# 构建产物
+build/
+cmake-build-*/
+out/
+Testing/
+
+# 编译中间件
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+*.exe
+*.pdb
+*.ilk
+*.exp
+*.gch
+
+# CMake / 工具产物
+compile_commands.json
+.cache/
+CMakeUserPresets.json
+
+# 编辑器
+.vs/
+.vscode/
+.idea/
+*.user
+*.swp
+*~
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 性能对比的原始数据先不提交
+benchmarks/*.csv
+benchmarks/*.json
