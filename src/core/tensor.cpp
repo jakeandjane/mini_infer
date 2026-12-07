@@ -1,26 +1,29 @@
 #include "mininn/tensor.hpp"
 
-#include <numeric>
+#include <cassert>
 #include <stdexcept>
 #include <utility>
 
 namespace mininn {
 
-Tensor::Tensor(std::vector<std::size_t> shape) : shape_(std::move(shape)) {
-    for (std::size_t dim : shape_) {
-        if (dim == 0) {
-            // 阶段0 不支持空张量，省得后面到处判断 0 维。
-            throw std::invalid_argument("mininn::Tensor: shape 里不允许出现 0");
-        }
-    }
+Tensor::Tensor(std::size_t rows, std::size_t cols)
+    : rows_(rows), cols_(cols), data_(rows * cols, 0.0f) {}
 
-    std::size_t total = 1;
-    for (std::size_t dim : shape_) {
-        total *= dim;
+Tensor::Tensor(std::size_t rows, std::size_t cols, std::vector<float> data)
+    : rows_(rows), cols_(cols), data_(std::move(data)) {
+    if (data_.size() != rows_ * cols_) {
+        throw std::invalid_argument("Tensor: data size does not match rows * cols");
     }
+}
 
-    // 默认零初始化：推理里想"只写一部分"时不容易读到脏数据。
-    data_.assign(total, 0.0f);
+float& Tensor::at(std::size_t i, std::size_t j) {
+    assert(i < rows_ && j < cols_);
+    return data_[i * cols_ + j];
+}
+
+const float& Tensor::at(std::size_t i, std::size_t j) const {
+    assert(i < rows_ && j < cols_);
+    return data_[i * cols_ + j];
 }
 
 }  // namespace mininn

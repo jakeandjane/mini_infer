@@ -5,13 +5,21 @@
 namespace mininn {
 
 Tensor matmul(const Tensor& a, const Tensor& b) {
-    (void)a;
-    (void)b;
+    if (a.cols() != b.rows()) {
+        throw std::invalid_argument("matmul: a.cols() must equal b.rows()");
+    }
 
-    // TODO(阶段0): 实现 A[M, K] x B[K, N] -> C[M, N]。
-    // 顺序建议：先写三重循环的 naive 版本把正确性跑通，
-    // 再在 benchmarks/ 里对比转置 / 分块 / 多线程版本。
-    throw std::logic_error("mininn::matmul 尚未实现（阶段0）");
+    Tensor c(a.rows(), b.cols());
+    for (std::size_t i = 0; i < a.rows(); ++i) {
+        for (std::size_t j = 0; j < b.cols(); ++j) {
+            float sum = 0.0f;
+            for (std::size_t k = 0; k < a.cols(); ++k) {
+                sum += a.at(i, k) * b.at(k, j);
+            }
+            c.at(i, j) = sum;
+        }
+    }
+    return c;
 }
 
 }  // namespace mininn
