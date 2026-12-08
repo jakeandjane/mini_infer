@@ -7,3 +7,4 @@ namespace mininn {
 Tensor matmul(const Tensor& a, const Tensor& b);
 
 }  // namespace mininn
+

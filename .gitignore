@@ -38,3 +38,4 @@ Thumbs.db
 # 性能对比的原始数据先不提交
 benchmarks/*.csv
 benchmarks/*.json
+.archify
